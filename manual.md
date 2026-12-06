@@ -229,7 +229,7 @@ For detailed criteria regarding participation restrictions, as well as review an
   <a href="#calendar-functions">② 機能と役割</a>
 </div>
 
-S222TR Calendarは、参加ギルド間で砦の予定を共有・調整するためのカレンダーです。
+S209TR Calendarは、参加ギルド間で砦の予定を共有・調整するためのカレンダーです。
 
 各ギルドの予定を事前に可視化することで、同じ砦への重複や不要な衝突を避け、全体の状況を確認しながら調整できます。
 
