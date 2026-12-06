@@ -223,88 +223,90 @@ For detailed criteria regarding participation restrictions, as well as review an
 
 ## Calendar
 
+
 <div class="manual-nav">
-  <a href="#calendar-basic">① 基本操作</a>
+  <a href="#calendar-basic">① Basic Operations</a>
   <span>｜</span>
-  <a href="#calendar-functions">② 機能と役割</a>
+  <a href="#calendar-functions">② Features and Their Roles</a>
 </div>
 
-S209TR Calendarは、参加ギルド間で砦の予定を共有・調整するためのカレンダーです。
+S209TR Calendar is a calendar for sharing and coordinating fortress schedules among participating guilds.
 
-各ギルドの予定を事前に可視化することで、同じ砦への重複や不要な衝突を避け、全体の状況を確認しながら調整できます。
-
----
-
-### ① 基本操作
-
-#### 予定を追加する
-
-「予定を追加」から必要な情報を入力して登録します。
-
-* **League** — 対象となるGuild VS League
-* **Fortress** — 対象となる砦レベル
-* **Coordinate** — 対象となる座標
-* **Guild** — 予定を登録するギルド
-* **Start / End** — 予定する活動期間
-* **Description** — 必要に応じて追加情報
-
-登録した予定はカレンダー上に表示され、参加ギルドから確認できるようになります。
-
-#### 予定を確認する
-
-予定を登録する前に、同じ砦や周辺の予定を確認してください。
-
-他ギルドの予定と重なる場合は、関係するギルドと調整してから行動します。
-
-#### 予定を変更・削除する
-
-自分が登録した予定は、必要に応じて変更・削除できます。
-
-予定が変更になった場合は、他ギルドが現在の状況を確認できるよう、登録内容も更新してください。
-
-**→ ② 機能と役割**
+By making each guild's plans visible in advance, it helps avoid conflicts and overlapping plans for the same fortress, allowing everyone to check the overall situation and coordinate accordingly.
 
 ---
 
-### ② 機能と役割
+### ① Basic Operations
 
-カレンダーには、予定の共有だけでなく、全体の状況を確認・調整するための機能があります。
+#### Adding a Schedule
 
-#### 表組 — 平等性をチェックする管理役
+Select "Add Schedule" and enter the required information.
 
-ギルドごとの取得日数や砦レベルごとの状況を一覧で確認できます。
+* **League** — The target Guild VS League
+* **Fortress** — The target fortress level
+* **Coordinate** — The target coordinates
+* **Guild** — The guild registering the schedule
+* **Start / End** — The planned activity period
+* **Description** — Additional information, if needed
 
-各ギルドの状況を比較し、予定が一部のギルドに偏っていないかを確認するために使用します。
+Registered schedules will appear on the calendar and can be viewed by participating guilds.
 
-#### 仮予定 — 平等性を具現化する提案役
+#### Checking Schedules
 
-確定前の予定を仮置きし、実際のカレンダー上で調整案を確認できます。
+Before registering a schedule, check for existing plans for the same fortress and nearby fortresses.
 
-「この予定にすると全体がどうなるか」を確認しながら、よりバランスの取れた予定を検討するための機能です。
+If your schedule overlaps with another guild's plans, coordinate with the guild concerned before taking action.
 
-#### スカウター
+#### Editing or Deleting a Schedule
 
-イベント全体の進行状況を確認できます。
+You can edit or delete schedules that you have registered.
 
-現在の日付や各Lvの開放位置を確認し、イベント内の現在位置を把握できます。
+If a schedule changes, please update the registered information so that other guilds can always see the latest situation.
 
-#### イベント期間
+**→ ② Features and Their Roles**
 
-イベントの開始・終了期間を表示します。
+---
 
-予定を確認するときの基準となる期間を分かりやすくするための表示です。
+### ② Features and Their Roles
 
-#### 色分け
+In addition to sharing schedules, the calendar provides features that help everyone check and coordinate the overall situation.
 
-砦レベルや予定を視覚的に判別しやすくするための表示です。
+#### Summary Table — Monitoring Fairness
 
-#### メニュー
+You can view a summary of the number of days each guild has captured fortresses and the situation for each fortress level.
 
-カレンダー内の各機能や、関連するページへ移動するための入口です。
+Use this feature to compare guild activity and check whether schedules or opportunities are unevenly distributed among guilds.
+
+#### Tentative Schedules — Proposals for Fairness
+
+You can temporarily place tentative schedules before they are finalized and review proposed adjustments directly on the calendar.
+
+This feature allows you to consider more balanced schedules by checking how a proposed plan would affect the overall situation.
+
+#### Scouter
+
+You can check the overall event progress.
+
+Use the current date and the unlock positions of each level to understand where you are in the event.
+
+#### Event Period
+
+Displays the event's start and end dates.
+
+This makes it easier to understand the period covered when checking schedules.
+
+#### Color Coding
+
+Schedules are color-coded to make fortress levels and individual plans easier to identify visually.
+
+#### Menu
+
+Provides access to the various calendar features and related pages.
 
 <a id="calendar-basic"></a>
 
-**→ ① 基本操作**
+**→ ① Basic Operations**
+
 
 
 ## Image Editor
