@@ -1,63 +1,35 @@
 
 /* ========================================
-   APP BRIDGE
+   App Bridge
 ======================================== */
 
 :root {
-  --bg: #1e1f22;
-  --panel: #2b2d31;
-  --panel-light: #313338;
-  --input-bg: #1e1f22;
+  --ab-bg: #1e1f22;
+  --ab-panel: #2b2d31;
+  --ab-panel-light: #313338;
+  --ab-input: #1e1f22;
 
-  --border: #404249;
-  --text: #dbdee1;
-  --muted: #949ba4;
+  --ab-border: #404249;
+  --ab-text: #dbdee1;
+  --ab-muted: #949ba4;
 
-  --accent: #5865f2;
-  --accent-hover: #4752c4;
-  --success: #23a559;
+  --ab-accent: #5865f2;
+  --ab-accent-hover: #4752c4;
 
-  --radius: 8px;
+  --ab-success: #23a559;
+  --ab-danger: #ed4245;
+
+  --ab-radius: 8px;
 }
 
 
 /* ========================================
-   RESET
-======================================== */
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, "Noto Sans JP", sans-serif;
-  line-height: 1.5;
-}
-
-button,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-
-/* ========================================
-   APP LAYOUT
+   Main Layout
 ======================================== */
 
 .app-bridge {
+  position: relative;
+
   display: flex;
   flex-direction: column;
 
@@ -65,61 +37,44 @@ button {
   height: 100vh;
   min-height: 480px;
 
-  padding: 0 16px;
+  padding: 10px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background: var(--ab-bg);
+  color: var(--ab-text);
+
+  font-family: Arial, sans-serif;
 }
 
 
 /* ========================================
-   HEADER
+   Overlay Title
 ======================================== */
 
-.app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.app-title-overlay {
+  position: absolute;
 
-  flex: 0 0 auto;
+  top: 12px;
+  left: 18px;
 
-  padding: 14px 4px;
-  border-bottom: 1px solid var(--border);
-}
+  z-index: 10;
 
-.header-title h1 {
-  margin: 0;
-  font-size: 22px;
+  pointer-events: none;
+
+  font-size: 13px;
   font-weight: 700;
-}
 
-.header-title p {
-  margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.5px;
-}
+  color: var(--ab-muted);
 
-
-/* Connection Status */
-
-.connection-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.status-indicator {
-  width: 8px;
-  height: 8px;
-
-  border-radius: 50%;
-  background: #747f8d;
+  opacity: 0.75;
 }
 
 
 /* ========================================
-   WORKSPACE
+   Workspace
 ======================================== */
 
 .workspace {
@@ -130,12 +85,11 @@ button {
   min-height: 0;
 
   gap: 10px;
-  padding: 12px 0;
 }
 
 
 /* ========================================
-   PANELS
+   Common Panels
 ======================================== */
 
 .receive-panel,
@@ -145,27 +99,42 @@ button {
 
   min-height: 0;
 
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--ab-panel);
+
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius);
 
   overflow: hidden;
 }
 
 
-/* Upper / Lower Area */
+/* 上段：受信スペース */
 
 .receive-panel {
   flex: 1.2;
 }
 
+
+/* 下段：作業スペース */
+
 .reply-panel {
   flex: 0.8;
+
+  flex-direction: row;
+
+  gap: 10px;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  overflow: visible;
 }
 
 
 /* ========================================
-   PANEL HEADER
+   Panel Header
 ======================================== */
 
 .panel-header {
@@ -173,73 +142,100 @@ button {
   align-items: center;
   justify-content: space-between;
 
-  flex: 0 0 auto;
+  flex-shrink: 0;
 
-  padding: 12px 14px;
+  min-height: 38px;
 
-  background: var(--panel-light);
-  border-bottom: 1px solid var(--border);
+  padding: 6px 12px;
+
+  border-bottom: 1px solid var(--ab-border);
+
+  background: var(--ab-panel-light);
+
+  box-sizing: border-box;
 }
 
-.panel-header h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
+
+.panel-title {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
 }
 
-.panel-header p {
-  margin: 2px 0 0;
-  color: var(--muted);
+
+.panel-title-main {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.panel-title-sub {
   font-size: 11px;
+  color: var(--ab-muted);
 }
 
 
 /* ========================================
-   RECEIVE CONTROLS
+   Buttons & Select
+======================================== */
+
+.app-bridge button,
+.app-bridge select {
+  min-height: 28px;
+
+  padding: 4px 10px;
+
+  border: 1px solid var(--ab-border);
+  border-radius: 5px;
+
+  background: var(--ab-panel-light);
+
+  color: var(--ab-text);
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+
+.app-bridge button:hover {
+  background: #404249;
+}
+
+
+.app-bridge button:active {
+  transform: translateY(1px);
+}
+
+
+#copyReply {
+  background: var(--ab-accent);
+  border-color: var(--ab-accent);
+
+  color: #ffffff;
+}
+
+
+#copyReply:hover {
+  background: var(--ab-accent-hover);
+}
+
+
+/* ========================================
+   Receive Panel
 ======================================== */
 
 .receive-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
 
-  color: var(--muted);
+  gap: 8px;
+
+  color: var(--ab-muted);
   font-size: 11px;
 }
 
-
-/* ========================================
-   BUTTONS
-======================================== */
-
-button {
-  padding: 6px 10px;
-
-  color: var(--text);
-  background: #404249;
-
-  border: 1px solid #50535a;
-  border-radius: 5px;
-
-  font-size: 12px;
-
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-
-button:hover {
-  background: #4a4d55;
-}
-
-button:active {
-  background: #36383e;
-}
-
-
-/* ========================================
-   MESSAGE LIST
-======================================== */
 
 .message-list {
   display: flex;
@@ -248,281 +244,302 @@ button:active {
   flex: 1;
   min-height: 0;
 
-  gap: 8px;
-  padding: 12px;
+  padding: 8px 10px;
+
+  gap: 7px;
 
   overflow-y: auto;
+
   overscroll-behavior: contain;
 }
 
 
-/* Message Item */
-
 .message-item {
-  flex: 0 0 auto;
+  flex-shrink: 0;
 
-  padding: 10px 12px;
+  padding: 9px 11px;
 
-  background: #23252a;
-  border: 1px solid #36383e;
+  background: var(--ab-panel-light);
+
+  border: 1px solid var(--ab-border);
   border-radius: 6px;
 }
 
 
-/* Message Information */
-
 .message-info {
   display: flex;
   align-items: center;
-  gap: 10px;
 
-  margin-bottom: 6px;
+  gap: 9px;
+
+  margin-bottom: 5px;
 }
+
 
 .message-author {
-  color: #ffffff;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
+
 
 .message-time {
-  color: var(--muted);
   font-size: 10px;
+  color: var(--ab-muted);
 }
 
 
-/* Message Content */
-
 .message-content {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.5;
 
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 
-/* Message Actions */
-
 .message-actions {
   display: flex;
   justify-content: flex-end;
 
-  margin-top: 8px;
+  margin-top: 6px;
 }
+
 
 .copy-message {
-  padding: 4px 9px;
-  font-size: 11px;
+  min-height: 23px !important;
+
+  padding: 2px 9px !important;
+
+  font-size: 10px !important;
 }
 
 
-/* ========================================
-   RECEIVE FOOTER
-======================================== */
+.receive-footer,
+.reply-footer {
+  flex-shrink: 0;
 
-.receive-footer {
-  flex: 0 0 auto;
+  padding: 5px 10px;
 
-  padding: 7px 12px;
+  border-top: 1px solid var(--ab-border);
 
-  color: var(--muted);
-  background: var(--panel-light);
+  color: var(--ab-muted);
 
-  border-top: 1px solid var(--border);
   font-size: 10px;
 }
 
 
 /* ========================================
-   REPLY AREA
+   Translation Panel
 ======================================== */
 
-.reply-section {
+.translation-panel {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1.5;
+  min-width: 0;
+  min-height: 0;
+
+  background: var(--ab-panel);
+
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius);
+
+  overflow: hidden;
+}
+
+
+.translation-controls {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+
+.translation-controls select {
+  max-width: 170px;
+  min-width: 0;
+}
+
+
+.translation-description {
+  padding: 10px 12px;
+
+  color: var(--ab-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   Reply Workspace
+======================================== */
+
+.reply-workspace {
   display: flex;
   flex-direction: column;
 
   flex: 1;
+  min-width: 0;
   min-height: 0;
 
-  padding: 12px;
-  gap: 8px;
+  background: var(--ab-panel);
+
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius);
+
+  overflow: hidden;
 }
 
 
-/* Section Heading */
-
-.section-heading {
+.reply-section {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex: 1;
 
-  flex: 0 0 auto;
+  min-height: 0;
+
+  padding: 8px;
 }
 
-.section-heading label {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-
-/* Reply Text */
 
 #replyText {
-  display: block;
-
   width: 100%;
-  flex: 1;
-  min-height: 80px;
+  height: 100%;
 
-  padding: 12px;
+  min-height: 0;
 
-  color: var(--text);
-  background: var(--input-bg);
+  padding: 9px;
 
-  border: 1px solid var(--border);
+  box-sizing: border-box;
+
+  resize: none;
+
+  border: 1px solid var(--ab-border);
   border-radius: 6px;
 
   outline: none;
-  resize: none;
 
-  font-size: 14px;
-  line-height: 1.6;
+  background: var(--ab-input);
+
+  color: var(--ab-text);
+
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
 }
+
 
 #replyText:focus {
-  border-color: var(--accent);
+  border-color: var(--ab-accent);
 }
+
 
 #replyText::placeholder {
-  color: #747f8d;
+  color: var(--ab-muted);
 }
 
-
-/* Reply Actions */
 
 .reply-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
 
-  padding: 0 12px 10px;
-}
+  gap: 6px;
 
-#copyReply {
-  color: #ffffff;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-#copyReply:hover {
-  background: var(--accent-hover);
-}
-
-
-/* Reply Footer */
-
-.reply-footer {
-  flex: 0 0 auto;
-
-  padding: 7px 12px;
-
-  color: var(--muted);
-  background: var(--panel-light);
-
-  border-top: 1px solid var(--border);
-  font-size: 10px;
+  padding: 0 8px 8px;
 }
 
 
 /* ========================================
-   APP FOOTER
+   Scrollbar
 ======================================== */
 
-.app-footer {
-  display: flex;
-  justify-content: space-between;
-
-  flex: 0 0 auto;
-
-  padding: 8px 4px;
-
-  color: #727781;
-  font-size: 10px;
-}
-
-
-/* ========================================
-   SCROLLBAR
-======================================== */
-
-.message-list::-webkit-scrollbar {
+.message-list::-webkit-scrollbar,
+#replyText::-webkit-scrollbar {
   width: 6px;
 }
 
-.message-list::-webkit-scrollbar-track {
-  background: transparent;
-}
 
-.message-list::-webkit-scrollbar-thumb {
-  background: #484b53;
-  border-radius: 4px;
+.message-list::-webkit-scrollbar-thumb,
+#replyText::-webkit-scrollbar-thumb {
+  background: #4b4d55;
+
+  border-radius: 5px;
 }
 
 
 /* ========================================
-   MOBILE
+   Responsive
 ======================================== */
 
 @media (max-width: 600px) {
 
   .app-bridge {
-    padding: 0 8px;
+    padding: 6px;
     min-height: 400px;
   }
 
-  .app-header {
-    padding: 10px 4px;
-  }
-
-  .header-title h1 {
-    font-size: 19px;
-  }
-
   .workspace {
-    gap: 8px;
-    padding: 8px 0;
-  }
-
-  .receive-panel {
-    flex: 1.1;
+    gap: 6px;
   }
 
   .reply-panel {
-    flex: 0.9;
+    gap: 6px;
+  }
+
+  .receive-panel {
+    flex: 1.2;
+  }
+
+  .reply-panel {
+    flex: 0.8;
+  }
+
+  .translation-panel {
+    flex: 1.2;
+  }
+
+  .reply-workspace {
+    flex: 0.8;
   }
 
   .panel-header {
-    padding: 10px;
+    padding: 5px 7px;
   }
 
-  .message-list {
-    padding: 8px;
+  .panel-title {
+    gap: 4px;
+  }
+
+  .panel-title-main {
+    font-size: 11px;
+  }
+
+  .panel-title-sub {
+    display: none;
+  }
+
+  .translation-controls {
+    gap: 4px;
+  }
+
+  .translation-controls select {
+    max-width: 115px;
+    font-size: 10px;
+  }
+
+  .app-bridge button {
+    padding: 3px 7px;
+    font-size: 10px;
   }
 
   .message-item {
-    padding: 9px;
+    padding: 7px 8px;
   }
 
   .message-content {
-    font-size: 13px;
+    font-size: 11px;
   }
 
-  .reply-section {
-    padding: 9px;
-  }
-
-  .reply-actions {
-    padding: 0 9px 9px;
-  }
 }
