@@ -585,3 +585,159 @@
 
 }
 
+/* ========================================
+   Compact Workspace Override
+======================================== */
+
+/* 全体の余白を縮小 */
+
+.app-bridge {
+  padding: 2px;
+}
+
+.workspace {
+  gap: 2px;
+}
+
+/* パネルの装飾を最小限に */
+
+.receive-panel,
+.reply-panel,
+.translation-panel,
+.reply-workspace {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 上段 */
+
+.receive-panel {
+  background: var(--ab-bg);
+}
+
+/* 下段は左右いっぱいに使用 */
+
+.reply-panel {
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+}
+
+/* 翻訳・返信の背景 */
+
+.translation-panel,
+.reply-workspace {
+  background: var(--ab-bg);
+}
+
+/* 標題を控えめに */
+
+.panel-header {
+  min-height: 27px;
+  padding: 2px 5px;
+
+  background: transparent;
+  border-bottom: 1px solid var(--ab-border);
+}
+
+.panel-title-main {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.panel-title-sub {
+  font-size: 10px;
+}
+
+/* メッセージ一覧の余白 */
+
+.message-list {
+  padding: 4px;
+  gap: 3px;
+}
+
+.message-item {
+  border-radius: 3px;
+  padding: 6px 8px;
+}
+
+/* 翻訳操作部分 */
+
+.translation-description {
+  padding: 3px 5px;
+}
+
+/* 返信入力欄 */
+
+.reply-section {
+  padding: 3px;
+}
+
+#replyText {
+  border-radius: 3px;
+}
+
+/* フッター */
+
+.receive-footer,
+.reply-footer {
+  padding: 2px 5px;
+}
+
+/* ボタン周辺 */
+
+.reply-actions {
+  padding: 2px 3px;
+}
+
+/* スマホ */
+
+@media (max-width: 600px) {
+
+  .app-bridge {
+    padding: 1px;
+  }
+
+  .workspace {
+    gap: 1px;
+  }
+
+  .reply-panel {
+    gap: 1px;
+    width: 100%;
+  }
+
+  .translation-panel,
+  .reply-workspace {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .panel-header {
+    min-height: 25px;
+    padding: 2px 4px;
+  }
+
+  .panel-title-main {
+    font-size: 10px;
+  }
+
+  .panel-title-sub {
+    display: none;
+  }
+
+  .message-list {
+    padding: 3px;
+  }
+
+  .reply-section {
+    padding: 2px;
+  }
+
+  .reply-actions {
+    padding: 2px;
+  }
+
+}
+
