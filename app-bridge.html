@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>App Bridge</title>
+
+  <link rel="stylesheet" href="app-bridge.css">
+</head>
+
+<body>
+
+  <main class="app-bridge">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-title">
+        <h1>App Bridge</h1>
+        <p>Application Communication Bridge</p>
+      </div>
+
+      <div class="connection-status" id="connectionStatus">
+        <span class="status-indicator"></span>
+        <span id="connectionText">未接続</span>
+      </div>
+    </header>
+
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+
+      <!-- ① DISCORD RECEIVE AREA -->
+      <section class="receive-panel">
+
+        <div class="panel-header">
+          <div>
+            <h2>Discord Receive</h2>
+            <p>受信メッセージ</p>
+          </div>
+
+          <div class="receive-controls">
+            <span id="messageCount">0 messages</span>
+            <button id="clearMessages" type="button">
+              クリア
+            </button>
+          </div>
+        </div>
+
+
+        <!-- MESSAGE LIST -->
+        <div class="message-list" id="messageList">
+
+          <!-- Sample Message -->
+          <article class="message-item">
+
+            <div class="message-info">
+              <span class="message-author">Player A</span>
+              <time class="message-time">12:30</time>
+            </div>
+
+            <div class="message-content">
+              Received message will appear here.
+            </div>
+
+            <div class="message-actions">
+              <button class="copy-message" type="button">
+                コピー
+              </button>
+            </div>
+
+          </article>
+
+
+          <!-- Sample Message -->
+          <article class="message-item">
+
+            <div class="message-info">
+              <span class="message-author">Player B</span>
+              <time class="message-time">12:32</time>
+            </div>
+
+            <div class="message-content">
+              Another message will appear here.
+            </div>
+
+            <div class="message-actions">
+              <button class="copy-message" type="button">
+                コピー
+              </button>
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <div class="receive-footer">
+          <span id="receiveStatus">
+            メッセージ待機中
+          </span>
+        </div>
+
+      </section>
+
+
+      <!-- ② DISCORD REPLY AREA -->
+      <section class="reply-panel">
+
+        <div class="panel-header">
+          <div>
+            <h2>Discord Reply</h2>
+            <p>翻訳・返信作業</p>
+          </div>
+        </div>
+
+
+        <!-- TRANSLATION INPUT -->
+        <div class="reply-section">
+
+          <div class="section-heading">
+            <label for="replyText">
+              翻訳結果・返信内容
+            </label>
+
+            <button id="pasteText" type="button">
+              貼り付け
+            </button>
+          </div>
+
+          <textarea
+            id="replyText"
+            placeholder="翻訳結果を貼り付けてください。&#10;ここで返信内容を編集できます。"
+          ></textarea>
+
+        </div>
+
+
+        <!-- REPLY ACTIONS -->
+        <div class="reply-actions">
+
+          <button id="clearReply" type="button">
+            クリア
+          </button>
+
+          <button id="copyReply" type="button">
+            返信をコピー
+          </button>
+
+        </div>
+
+
+        <div class="reply-footer">
+          <span id="replyStatus">
+            返信内容を入力してください。
+          </span>
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span>App Bridge</span>
+      <span>Communication Workspace</span>
+    </footer>
+
+  </main>
+
+
+  <script src="app-bridge.js"></script>
+
+</body>
+</html>
