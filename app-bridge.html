@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="theme-color" content="#1e1f22">
   <title>App Bridge</title>
 
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="app-bridge.css">
 </head>
 
@@ -14,162 +15,161 @@
 
   <main class="app-bridge">
 
-    <!-- HEADER -->
-    <header class="app-header">
-      <div class="header-title">
-        <h1>App Bridge</h1>
-        <p>Application Communication Bridge</p>
-      </div>
+    <!-- オーバーレイタイトル -->
+    <div class="app-title-overlay">
+      <span>App Bridge</span>
+    </div>
 
-      <div class="connection-status" id="connectionStatus">
-        <span class="status-indicator"></span>
-        <span id="connectionText">未接続</span>
-      </div>
-    </header>
-
-
-    <!-- MAIN WORKSPACE -->
+    <!-- メイン作業スペース -->
     <div class="workspace">
 
-      <!-- ① DISCORD RECEIVE AREA -->
+      <!-- Discord受信スペース -->
       <section class="receive-panel">
 
         <div class="panel-header">
-          <div>
-            <h2>Discord Receive</h2>
-            <p>受信メッセージ</p>
+          <div class="panel-title">
+            <span class="panel-title-main">Discord Receive</span>
+            <span class="panel-title-sub">受信メッセージ</span>
           </div>
 
           <div class="receive-controls">
             <span id="messageCount">0 messages</span>
             <button id="clearMessages" type="button">
-              クリア
+              Clear
             </button>
           </div>
         </div>
 
-
-        <!-- MESSAGE LIST -->
+        <!-- メッセージ一覧 -->
         <div class="message-list" id="messageList">
 
-          <!-- Sample Message -->
+          <!-- サンプルメッセージ -->
           <article class="message-item">
-
             <div class="message-info">
               <span class="message-author">Player A</span>
-              <time class="message-time">12:30</time>
+              <span class="message-time">12:30</span>
             </div>
 
             <div class="message-content">
-              Received message will appear here.
+              Hello! How are you?
             </div>
 
             <div class="message-actions">
               <button class="copy-message" type="button">
-                コピー
+                Copy
               </button>
             </div>
-
           </article>
 
-
-          <!-- Sample Message -->
           <article class="message-item">
-
             <div class="message-info">
               <span class="message-author">Player B</span>
-              <time class="message-time">12:32</time>
+              <span class="message-time">12:32</span>
             </div>
 
             <div class="message-content">
-              Another message will appear here.
+              We need to coordinate the next battle.
             </div>
 
             <div class="message-actions">
               <button class="copy-message" type="button">
-                コピー
+                Copy
               </button>
             </div>
-
           </article>
 
         </div>
 
-
-        <div class="receive-footer">
-          <span id="receiveStatus">
-            メッセージ待機中
-          </span>
+        <div class="receive-footer" id="receiveStatus">
+          Waiting for Discord connection...
         </div>
 
       </section>
 
 
-      <!-- ② DISCORD REPLY AREA -->
+      <!-- 下段作業スペース -->
       <section class="reply-panel">
 
-        <div class="panel-header">
-          <div>
-            <h2>Discord Reply</h2>
-            <p>翻訳・返信作業</p>
+        <!-- 翻訳ウェブ操作スペース -->
+        <div class="translation-panel">
+
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="panel-title-main">Translation</span>
+            </div>
+
+            <div class="translation-controls">
+
+              <select id="translationSite">
+                <option value="https://translate.google.com/">
+                  Google Translate
+                </option>
+
+                <option value="https://www.deepl.com/translator">
+                  DeepL
+                </option>
+
+                <option value="https://www.bing.com/translator">
+                  Bing Translator
+                </option>
+              </select>
+
+              <button id="openTranslation" type="button">
+                Open
+              </button>
+
+            </div>
           </div>
+
+          <div class="translation-description">
+            Select a translation website and open it in a separate window.
+          </div>
+
         </div>
 
 
-        <!-- TRANSLATION INPUT -->
-        <div class="reply-section">
+        <!-- Discord返信スペース -->
+        <div class="reply-workspace">
 
-          <div class="section-heading">
-            <label for="replyText">
-              翻訳結果・返信内容
-            </label>
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="panel-title-main">Discord Reply</span>
+              <span class="panel-title-sub">返信作成</span>
+            </div>
+          </div>
 
-            <button id="pasteText" type="button">
-              貼り付け
+          <div class="reply-section">
+
+            <textarea
+              id="replyText"
+              placeholder="Write your reply here..."
+            ></textarea>
+
+          </div>
+
+          <div class="reply-actions">
+
+            <button id="clearReply" type="button">
+              Clear
             </button>
+
+            <button id="copyReply" type="button">
+              Copy Reply
+            </button>
+
           </div>
 
-          <textarea
-            id="replyText"
-            placeholder="翻訳結果を貼り付けてください。&#10;ここで返信内容を編集できます。"
-          ></textarea>
+          <div class="reply-footer" id="replyStatus">
+            Ready
+          </div>
 
-        </div>
-
-
-        <!-- REPLY ACTIONS -->
-        <div class="reply-actions">
-
-          <button id="clearReply" type="button">
-            クリア
-          </button>
-
-          <button id="copyReply" type="button">
-            返信をコピー
-          </button>
-
-        </div>
-
-
-        <div class="reply-footer">
-          <span id="replyStatus">
-            返信内容を入力してください。
-          </span>
         </div>
 
       </section>
 
     </div>
 
-
-    <!-- FOOTER -->
-    <footer class="app-footer">
-      <span>App Bridge</span>
-      <span>Communication Workspace</span>
-    </footer>
-
   </main>
-
 
   <script src="app-bridge.js"></script>
 
